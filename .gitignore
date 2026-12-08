@@ -11,6 +11,7 @@ build/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
 
 # Local audio, caches, and databases
 *.wav
