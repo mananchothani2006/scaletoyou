@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scaletoyou"
+version = "0.1.0"
+description = "Adaptive Vocal Pitch-Contour & Guitar Transposition Trainer"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "demucs>=4.0.1",
+    "librosa>=0.10.2",
+    "numpy>=1.26.0,<2.2",
+    "scipy>=1.13.0",
+    "soundfile>=0.12.1",
+    "fastapi>=0.115.0",
+    "python-multipart>=0.0.12",
+    "uvicorn[standard]>=0.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+scaletoyou = "scaletoyou.launcher:main"
+scaletoyou-ingest = "scaletoyou.ingest:main"
+scaletoyou-api = "scaletoyou.api:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/scaletoyou"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend"]
